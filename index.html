@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SwarmOps AI</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">S</div>
+          <div>
+            <strong>SwarmOps AI</strong>
+            <span>Micro-asistentes empresariales</span>
+          </div>
+        </div>
+
+        <nav class="nav-stack" aria-label="Vistas principales">
+          <button class="nav-item active" data-view="workspace">
+            <span class="icon">⌘</span>
+            Operacion
+          </button>
+          <button class="nav-item" data-view="agents">
+            <span class="icon">◎</span>
+            Agentes
+          </button>
+          <button class="nav-item" data-view="architecture">
+            <span class="icon">▧</span>
+            Arquitectura
+          </button>
+        </nav>
+
+        <section class="health-panel">
+          <div class="panel-title">Estado del enjambre</div>
+          <div class="health-row">
+            <span>Director</span>
+            <strong>Activo</strong>
+          </div>
+          <div class="health-row">
+            <span>Micro-agentes</span>
+            <strong>6</strong>
+          </div>
+          <div class="health-row">
+            <span>Transparencia</span>
+            <strong>Alta</strong>
+          </div>
+        </section>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Plataforma multi-agent para negocio</p>
+            <h1>Una interfaz. Un enjambre trabajando detras.</h1>
+          </div>
+          <div class="topbar-actions">
+            <button id="loadRetail" class="secondary-button">Caso retail</button>
+            <button id="loadSupport" class="secondary-button">Caso soporte</button>
+          </div>
+        </header>
+
+        <section class="view active" id="workspace">
+          <section class="workspace-grid">
+            <div class="request-panel">
+              <div class="section-heading">
+                <h2>Solicitud del usuario</h2>
+                <span id="requestStatus">Lista</span>
+              </div>
+              <textarea id="requestInput" spellcheck="true">Tenemos una tienda online de productos electronicos. Bajaron las ventas 18% este mes, hay sobrestock de audifonos premium y aumentaron los reclamos por entregas tardias. Necesito una estrategia integral para recuperar ventas sin destruir margen.</textarea>
+              <div class="control-row">
+                <label>
+                  Prioridad
+                  <select id="priority">
+                    <option>Rentabilidad</option>
+                    <option>Crecimiento</option>
+                    <option>Retencion</option>
+                    <option>Operacion</option>
+                  </select>
+                </label>
+                <label>
+                  Tiempo objetivo
+                  <select id="horizon">
+                    <option>7 dias</option>
+                    <option>30 dias</option>
+                    <option>90 dias</option>
+                  </select>
+                </label>
+              </div>
+              <button id="runSwarm" class="primary-button">Ejecutar enjambre</button>
+            </div>
+
+            <div class="visual-panel">
+              <canvas id="swarmCanvas" width="900" height="520" aria-label="Visualizacion del enjambre"></canvas>
+              <div class="visual-overlay">
+                <strong id="activeAgentName">Agente Director</strong>
+                <span id="activeAgentTask">Analizando solicitud inicial</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="insight-grid">
+            <div class="timeline-panel">
+              <div class="section-heading">
+                <h2>Chat interno de agentes</h2>
+                <span id="stepCounter">0 eventos</span>
+              </div>
+              <div id="agentTimeline" class="timeline empty-state">
+                Ejecuta el enjambre para ver como los agentes analizan, discuten y convergen en una recomendacion.
+              </div>
+            </div>
+
+            <div class="result-panel">
+              <div class="section-heading">
+                <h2>Solucion consolidada</h2>
+                <button id="copyResult" class="icon-button" title="Copiar resultado">⧉</button>
+              </div>
+              <div id="finalAnswer" class="final-answer empty-state">
+                La respuesta final aparecera aqui cuando el Agente Director cierre la deliberacion.
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section class="view" id="agents">
+          <div class="section-heading wide">
+            <h2>Micro-agentes disponibles</h2>
+            <span>Especialistas coordinados por el Director</span>
+          </div>
+          <div id="agentCatalog" class="agent-catalog"></div>
+        </section>
+
+        <section class="view" id="architecture">
+          <div class="architecture-layout">
+            <div>
+              <div class="section-heading wide">
+                <h2>Flujo de arquitectura</h2>
+                <span>De solicitud a decision empresarial</span>
+              </div>
+              <div class="flow">
+                <div>Usuario</div>
+                <span>→</span>
+                <div>Agente Director</div>
+                <span>→</span>
+                <div>Micro-agentes</div>
+                <span>→</span>
+                <div>Debate interno</div>
+                <span>→</span>
+                <div>Respuesta optima</div>
+              </div>
+            </div>
+            <div class="architecture-copy">
+              <h3>Por que es diferente</h3>
+              <p>El sistema no intenta responder todo con un unico modelo conversacional. Divide el problema, asigna especialistas, cruza argumentos, resuelve conflictos y entrega una decision trazable.</p>
+              <h3>Uso empresarial</h3>
+              <p>Puede aplicarse a soporte, operaciones, ventas, inventario, finanzas, recursos humanos o gestion de clientes. El valor visible es la respuesta; el valor estrategico es la orquestacion.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
